@@ -1,0 +1,370 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+
+.login-page {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff7aa2, #ff9acb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+
+.login-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+
+.login-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  padding: 45px 40px;
+  border-radius: 24px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  animation: fadeUp 1.2s ease;
+}
+
+.login-card h1 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 26px;
+}
+
+.subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.95;
+  margin-bottom: 30px;
+}
+
+
+.login-card input,
+.login-card button {
+  width: 100%;
+  height: 50px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+}
+
+.login-card input {
+  padding: 0 16px;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.login-card button {
+  background: #ff4f88;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.login-card button:hover {
+  background: #ff2f72;
+  transform: translateY(-2px);
+}
+
+
+.error {
+  margin-top: 15px;
+  color: #ffe3ec;
+  font-size: 14px;
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.hearts span {
+  position: absolute;
+  font-size: 22px;
+  animation: float 7s infinite ease-in-out;
+  opacity: 0.7;
+}
+
+.hearts span:nth-child(1) { left: 15%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 35%; animation-delay: 1.5s; }
+.hearts span:nth-child(3) { left: 55%; animation-delay: 3s; }
+.hearts span:nth-child(4) { left: 75%; animation-delay: 4.5s; }
+.hearts span:nth-child(5) { left: 90%; animation-delay: 6s; }
+
+@keyframes float {
+  0% { bottom: -40px; }
+  100% { bottom: 110%; }
+}
+
+
+.login-card.exit {
+  animation: fadeOutDown 0.6s ease forwards;
+}
+
+@keyframes fadeOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+
+.main-page {
+  background: linear-gradient(180deg, #ff9acb, #ffc1dc);
+  min-height: 100vh;
+}
+
+
+.hero {
+  padding: 120px 30px 80px;
+  text-align: center;
+  animation: fadeUp 1.4s ease;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+
+.memory-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  margin: 30px auto;
+  padding: 35px;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+  animation: fadeUp 1.2s ease;
+}
+
+.memory-card h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.memory-card p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.choice {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 60px 20px;
+  flex-wrap: wrap;
+}
+
+.choice-card {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  width: 280px;
+  padding: 35px 25px;
+  border-radius: 24px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  transition: all 0.35s ease;
+}
+
+.choice-card h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.choice-card p {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.choice-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.photos img {
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.photos img:hover {
+  transform: scale(1.05);
+}
+
+
+.memories {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.memory-card {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  padding: 28px 26px 32px;
+  border-radius: 24px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  animation: fadeUp 1.2s ease;
+  position: relative;
+}
+
+.memory-card h2 {
+  margin-top: 15px;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.memory-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+
+.memory-date {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-size: 13px;
+  opacity: 0.8;
+  background: rgba(255,255,255,0.25);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin: 40px 0 60px;
+  color: white;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+
+.memory-card {
+  margin-bottom: 40px;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 40px 20px;
+}
+
+.photo-card {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.05);
+}
+
+.message {
+  max-width: 700px;
+  margin: 80px auto 60px;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.message h2 {
+  color: #d94f70;
+  margin-bottom: 20px;
+}
+
+.message p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.counter {
+  text-align: center;
+  margin: 80px auto;
+}
+
+.counter h2 {
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+#days-counter {
+  font-size: 64px;
+  font-weight: bold;
+  color: #fff;
+  margin: 10px 0;
+}
+
+.counter p {
+  font-size: 18px;
+  color: #fff;
+}
